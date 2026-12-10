@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project · Alex Rivera</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <script src="config.js"></script>
+  <script src="umami-loader.js"></script>
+</head>
+<body>
+  <div id="setup-banner" hidden>Umami isn't connected yet. Edit <code>config.js</code> with your Umami URL and Website ID.</div>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="index.html">alex<span>.dev</span></a>
+      <nav><a href="index.html#about">About</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap detail" id="detail"></main>
+
+  <footer><div class="wrap"><span>© 2026 Alex Rivera (fictional, made to demo Umami analytics)</span><a href="index.html">← Back to home</a></div></footer>
+
+  <script src="projects.js"></script>
+  <script>
+    var id = new URLSearchParams(location.search).get("id");
+    var p = window.PROJECTS.find(function (x) { return x.id === id; }) || window.PROJECTS[0];
+    document.title = p.title + " · Alex Rivera";
+    document.getElementById("detail").innerHTML =
+      '<a href="index.html#projects" style="color:var(--muted)">← All projects</a>' +
+      '<h1 style="font-size:2.4rem;margin:16px 0 4px">' + p.title + '</h1>' +
+      '<div style="color:var(--accent)">' + p.stack + '</div>' +
+      '<div class="thumb" style="background:' + p.color + '">' + p.emoji + '</div>' +
+      '<p style="font-size:1.1rem">' + p.summary + '</p>' +
+      '<h2>Highlights</h2><ul>' + p.points.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+      '<div class="actions" style="margin-top:24px">' +
+      '<a class="btn" href="#" data-umami-event="project-live-demo" data-umami-event-project="' + p.id + '" onclick="return false">Live demo</a>' +
+      '<a class="btn ghost" href="#" data-umami-event="project-source-code" data-umami-event-project="' + p.id + '" onclick="return false">Source code</a>' +
+      '</div>';
+  </script>
+</body>
+</html>

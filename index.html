@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alex Rivera · Developer Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <!-- Umami tracking: set your URL and Website ID in config.js -->
+  <script src="config.js"></script>
+  <script src="umami-loader.js"></script>
+</head>
+<body>
+  <div id="setup-banner" hidden>Umami isn't connected yet. Edit <code>config.js</code> with your Umami URL and Website ID.</div>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="index.html">alex<span>.dev</span></a>
+      <nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="tag">Hi, I'm Alex 👋</div>
+      <h1>Computer Engineering student who builds things for the web and IoT.</h1>
+      <p>I like turning everyday campus problems into small, useful apps. Below are a few projects I'm proud of.</p>
+      <div class="actions">
+        <a class="btn" href="#projects" data-umami-event="cta-view-projects">View my work</a>
+        <a class="btn ghost" href="#" data-umami-event="download-cv" onclick="alert('Demo only: no CV file attached.'); return false;">Download CV</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>About me</h2>
+      <p style="color:var(--muted);max-width:680px">4th-year BS Computer Engineering student. I enjoy full-stack web development, embedded systems and running my own servers with Docker.</p>
+      <div class="skills">
+        <span>JavaScript</span><span>React</span><span>Node.js</span><span>Python</span><span>C / Arduino</span>
+        <span>PostgreSQL</span><span>Docker</span><span>Linux</span><span>Git</span>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid" id="project-grid"></div>
+    </section>
+
+    <section id="contact">
+      <h2>Let's work together</h2>
+      <p style="color:var(--muted)">Open to internships and freelance projects.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:alex@example.com" data-umami-event="contact-email">Email me</a>
+        <a class="btn ghost" href="#" data-umami-event="social-click" data-umami-event-network="github">GitHub</a>
+        <a class="btn ghost" href="#" data-umami-event="social-click" data-umami-event-network="linkedin">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© 2026 Alex Rivera (fictional, made to demo Umami analytics)</span><span>Built with plain HTML &amp; CSS</span></div></footer>
+
+  <script src="projects.js"></script>
+  <script>
+    var grid = document.getElementById("project-grid");
+    window.PROJECTS.forEach(function (p) {
+      var card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML =
+        '<div class="thumb" style="background:' + p.color + '">' + p.emoji + '</div>' +
+        '<h3>' + p.title + '</h3>' +
+        '<div class="stack">' + p.stack + '</div>' +
+        '<p>' + p.summary + '</p>' +
+        '<a class="btn" href="project.html?id=' + p.id + '" data-umami-event="view-project" data-umami-event-project="' + p.id + '">View project</a>';
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
